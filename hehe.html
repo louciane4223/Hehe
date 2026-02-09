@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd6eb 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background animation */
+        body::before {
+            content: '💕 ❤️ 💖 💗 💓 💕 ❤️ 💖';
+            position: absolute;
+            top: -50%;
+            left: 0;
+            width: 100%;
+            height: 200%;
+            font-size: 2rem;
+            opacity: 0.1;
+            animation: floatHearts 20s linear infinite;
+            pointer-events: none;
+            word-spacing: 3rem;
+            line-height: 5rem;
+        }
+
+        @keyframes floatHearts {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(50%);
+            }
+        }
+
+        /* Main container */
+        .container {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Question text */
+        h1 {
+            color: #ff1493;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.2);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Success message (hidden initially) */
+        .success-message {
+            display: none;
+            color: #ff1493;
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            line-height: 1.6;
+            animation: celebrate 0.8s ease-out;
+        }
+
+        @keyframes celebrate {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2) rotate(10deg);
+            }
+            100% {
+                transform: scale(1) rotate(0);
+                opacity: 1;
+            }
+        }
+
+        /* Button container */
+        .button-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        /* Button base styles */
+        button {
+            padding: 1rem 2.5rem;
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            min-width: 120px;
+        }
+
+        /* Yes button */
+        #yesBtn {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.4);
+        }
+
+        #yesBtn:active {
+            transform: scale(0.95);
+        }
+
+        /* No button - starts relative, becomes absolute after first click */
+        #noBtn {
+            background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+            color: #d63384;
+            position: relative;
+            transition: all 0.1s ease;
+        }
+        
+        /* No button after first click */
+        #noBtn.moving {
+            position: absolute;
+        }
+
+        #noBtn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            button {
+                padding: 0.8rem 2rem;
+                min-width: 100px;
+            }
+
+            h1 {
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        /* Confetti animation */
+        .confetti {
+            position: absolute;
+            font-size: 2rem;
+            animation: fall 3s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Initial question view -->
+        <div id="questionView">
+            <h1>Will you be my Valentine? 💝</h1>
+            <div class="button-container">
+                <button id="yesBtn">Yes! 💕</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <!-- Success message (hidden initially) -->
+        <div id="successView" class="success-message">
+             Yiiee..... Sabi ko na e. Sabi ko na!!! Yess... Iwabyusomuch baby mwa.
+        </div>
+    </div>
+
+    <script>
+        // Get DOM elements
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionView = document.getElementById('questionView');
+        const successView = document.getElementById('successView');
+
+        // Function to move the No button to a random position
+        function moveNoButton() {
+            // Add 'moving' class to switch to absolute positioning
+            if (!noBtn.classList.contains('moving')) {
+                noBtn.classList.add('moving');
+            }
+            
+            // Get viewport dimensions
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            
+            // Get button dimensions
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            
+            // Calculate maximum positions (keeping button fully visible)
+            const maxX = viewportWidth - btnWidth - 20; // 20px margin
+            const maxY = viewportHeight - btnHeight - 20;
+            
+            // Generate random positions
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            // Apply new position
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Function to create confetti effect
+        function createConfetti() {
+            const confettiEmojis = ['❤️', '💕', '💖', '💗', '💓', '💝', '🌹', '💐'];
+            
+            // Create 30 confetti pieces
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        // Event listeners for No button - move on click only
+        noBtn.addEventListener('click', moveNoButton);
+        
+        // For mobile - move on touch
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // Yes button click handler
+        yesBtn.addEventListener('click', () => {
+            // Hide the question view
+            questionView.style.display = 'none';
+            
+            // Show the success message
+            successView.style.display = 'block';
+            
+            // Create confetti celebration
+            createConfetti();
+            
+            // Optional: Change background color
+            document.body.style.background = 'linear-gradient(135deg, #ff69b4 0%, #ff1493 50%, #ff69b4 100%)';
+        });
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            // No button starts beside Yes button, no need to position it initially
+        });
+
+        // Reposition No button on window resize only if it's already moving
+        window.addEventListener('resize', () => {
+            if (noBtn.classList.contains('moving')) {
+                moveNoButton();
+            }
+        });
+    </script>
+</body>
+</html>
